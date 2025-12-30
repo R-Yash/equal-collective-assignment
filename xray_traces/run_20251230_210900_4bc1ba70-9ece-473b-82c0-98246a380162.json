@@ -1,0 +1,797 @@
+[
+  {
+    "run_id": "4bc1ba70-9ece-473b-82c0-98246a380162",
+    "step_name": "keyword_generation",
+    "timestamp": "2025-12-30T21:07:49.116142",
+    "inputs": {
+      "product_title": "Slotted Turner",
+      "category": "kitchen-accessories",
+      "description_snippet": "The Slotted Turner is a kitchen utensil designed f..."
+    },
+    "outputs": {
+      "keywords": [
+        "slotted",
+        "turner",
+        "kitchen",
+        "utensil"
+      ],
+      "model": "gemini-2.5-flash"
+    },
+    "reasoning": "The step successfully extracted terms from the product name and augmented them with relevant broader category keywords.",
+    "process": []
+  },
+  {
+    "run_id": "4bc1ba70-9ece-473b-82c0-98246a380162",
+    "step_name": "search_candidates",
+    "timestamp": "2025-12-30T21:07:55.102606",
+    "inputs": {
+      "keywords": [
+        "slotted",
+        "turner",
+        "kitchen",
+        "utensil"
+      ]
+    },
+    "outputs": {
+      "total_found": 19,
+      "search_breakdown": [
+        "'slotted': 1 results",
+        "'turner': 1 results",
+        "'kitchen': 18 results",
+        "'utensil': 4 results"
+      ]
+    },
+    "reasoning": "The step successfully identified 19 unique candidate items by searching across multiple keywords, with the 'kitchen' keyword yielding the vast majority of results.",
+    "process": []
+  },
+  {
+    "run_id": "4bc1ba70-9ece-473b-82c0-98246a380162",
+    "step_name": "apply_filters",
+    "timestamp": "2025-12-30T21:08:02.121169",
+    "inputs": {
+      "config": {
+        "min_price": 4.495,
+        "max_price": 17.98,
+        "min_rating": 2.5
+      },
+      "reference_product_summary": {
+        "title": "Slotted Turner",
+        "price": 8.99
+      },
+      "input_count": 19
+    },
+    "outputs": {
+      "passed_count": 12
+    },
+    "reasoning": "The step filtered 7 items from 19 inputs to produce 12 outputs, with 6 items failing due to price criteria and one item for an unspecified reason.",
+    "process": [
+      {
+        "entity_id": "72",
+        "entity_name": "Slotted Turner",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 8.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$8.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.4,
+            "threshold": 2.5,
+            "reason": "3.4 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 8.99,
+          "rating": 3.4,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "48",
+        "entity_name": "Bamboo Spatula",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 7.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$7.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.27,
+            "threshold": 2.5,
+            "reason": "3.27 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 7.99,
+          "rating": 3.27,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "50",
+        "entity_name": "Black Whisk",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 9.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$9.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.9,
+            "threshold": 2.5,
+            "reason": "3.9 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 9.99,
+          "rating": 3.9,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "51",
+        "entity_name": "Boxed Blender",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 39.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$39.99 outside range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.56,
+            "threshold": 2.5,
+            "reason": "4.56 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 39.99,
+          "rating": 4.56,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "53",
+        "entity_name": "Chopping Board",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 12.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$12.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.7,
+            "threshold": 2.5,
+            "reason": "3.7 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 12.99,
+          "rating": 3.7,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "54",
+        "entity_name": "Citrus Squeezer Yellow",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 8.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$8.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.63,
+            "threshold": 2.5,
+            "reason": "4.63 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 8.99,
+          "rating": 4.63,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "56",
+        "entity_name": "Electric Stove",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 49.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$49.99 outside range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.11,
+            "threshold": 2.5,
+            "reason": "4.11 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 4.11,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "60",
+        "entity_name": "Grater Black",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 10.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$10.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.21,
+            "threshold": 2.5,
+            "reason": "3.21 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 10.99,
+          "rating": 3.21,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "61",
+        "entity_name": "Hand Blender",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 34.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$34.99 outside range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.86,
+            "threshold": 2.5,
+            "reason": "3.86 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 34.99,
+          "rating": 3.86,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "63",
+        "entity_name": "Kitchen Sieve",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 7.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$7.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.09,
+            "threshold": 2.5,
+            "reason": "3.09 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 7.99,
+          "rating": 3.09,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "64",
+        "entity_name": "Knife",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 14.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$14.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.26,
+            "threshold": 2.5,
+            "reason": "3.26 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 14.99,
+          "rating": 3.26,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "66",
+        "entity_name": "Microwave Oven",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 89.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$89.99 outside range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.82,
+            "threshold": 2.5,
+            "reason": "4.82 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 89.99,
+          "rating": 4.82,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "67",
+        "entity_name": "Mug Tree Stand",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 15.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$15.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.64,
+            "threshold": 2.5,
+            "reason": "2.64 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 15.99,
+          "rating": 2.64,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "70",
+        "entity_name": "Red Tongs",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 6.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$6.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.42,
+            "threshold": 2.5,
+            "reason": "4.42 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 6.99,
+          "rating": 4.42,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "73",
+        "entity_name": "Spice Rack",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 19.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$19.99 outside range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.87,
+            "threshold": 2.5,
+            "reason": "4.87 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 19.99,
+          "rating": 4.87,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "74",
+        "entity_name": "Spoon",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 4.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$4.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.03,
+            "threshold": 2.5,
+            "reason": "4.03 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 4.99,
+          "rating": 4.03,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "76",
+        "entity_name": "Wooden Rolling Pin",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 11.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$11.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.92,
+            "threshold": 2.5,
+            "reason": "2.92 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 11.99,
+          "rating": 2.92,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "77",
+        "entity_name": "Yellow Peeler",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 5.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$5.99 within range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.24,
+            "threshold": 2.5,
+            "reason": "4.24 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 5.99,
+          "rating": 4.24,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "58",
+        "entity_name": "Fork",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 3.99,
+            "range": [
+              4.495,
+              17.98
+            ],
+            "reason": "$3.99 outside range [4.50, 17.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.11,
+            "threshold": 2.5,
+            "reason": "3.11 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 3.99,
+          "rating": 3.11,
+          "reviews": 3
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "4bc1ba70-9ece-473b-82c0-98246a380162",
+    "step_name": "evaluate_relevance",
+    "timestamp": "2025-12-30T21:08:57.309621",
+    "inputs": {
+      "input_count": 12,
+      "reference_category": "kitchen-accessories"
+    },
+    "outputs": {
+      "verified_count": 1,
+      "model": "gemini-2.5-pro"
+    },
+    "reasoning": "The step identified a very low relevance rate, with only 1 of 12 evaluated items confirmed to align with the 'kitchen-accessories' reference category.",
+    "process": [
+      {
+        "entity_id": "48",
+        "entity_name": "Bamboo Spatula",
+        "passed": true,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": true,
+            "response": "YES. BOTH ARE KITCHEN TOOLS DESIGNED FOR MANIPULATING FOOD, INCLUDING THE PRIMARY FUNCTION OF \"FLIPPING\" OR \"TURNING\" ITEMS IN A PAN. WHILE THE SLOTTED TURNER OFFERS DRAINING, THE BAMBOO SPATULA SERVES AS AN ALTERNATIVE FOR THE CORE TASK OF TURNING FOOD."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "50",
+        "entity_name": "Black Whisk",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS USED FOR FLIPPING AND LIFTING SOLID FOODS, OFTEN WITH DRAINAGE. A BLACK WHISK IS USED FOR BLENDING, BEATING, AND AERATING INGREDIENTS, PRIMARILY LIQUIDS OR SEMI-LIQUIDS. THEY PERFORM ENTIRELY DIFFERENT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE ALTERNATIVES."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "53",
+        "entity_name": "Chopping Board",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS A UTENSIL USED FOR FLIPPING, LIFTING, AND DRAINING FOOD DURING COOKING, WHILE A CHOPPING BOARD PROVIDES A SURFACE FOR CUTTING AND PREPARING FOOD. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE OR COMPETING PRODUCTS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "54",
+        "entity_name": "Citrus Squeezer Yellow",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS USED FOR FLIPPING AND SERVING FOOD DURING COOKING, WHILE A CITRUS SQUEEZER IS USED FOR EXTRACTING JUICE FROM FRUIT. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE ALTERNATIVES OR DIRECT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "60",
+        "entity_name": "Grater Black",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS USED FOR FLIPPING AND LIFTING FOOD, WHILE A GRATER IS USED FOR SHREDDING AND GRATING FOOD. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS IN THE KITCHEN."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "63",
+        "entity_name": "Kitchen Sieve",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS USED FOR FLIPPING AND TURNING FOOD DURING COOKING, OFTEN IN A PAN, AND HELPS DRAIN LIQUIDS. A KITCHEN SIEVE IS USED FOR SIFTING DRY INGREDIENTS OR STRAINING LIQUIDS FROM SOLIDS. THEIR PRIMARY FUNCTIONS AND USE CASES ARE ENTIRELY DIFFERENT."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "64",
+        "entity_name": "Knife",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\nA SLOTTED TURNER IS USED FOR FLIPPING, LIFTING, AND DRAINING FOOD DURING COOKING, WHILE A KNIFE IS USED FOR CUTTING, SLICING, AND DICING INGREDIENTS FOR FOOD PREPARATION. THEY SERVE DISTINCT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE OR DIRECT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "67",
+        "entity_name": "Mug Tree Stand",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS A COOKING UTENSIL USED FOR FLIPPING AND SERVING FOOD, WHILE A MUG TREE STAND IS A STORAGE AND ORGANIZATION ITEM FOR MUGS. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE OR COMPETITIVE PRODUCTS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "70",
+        "entity_name": "Red Tongs",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\n\nA SLOTTED TURNER IS PRIMARILY USED FOR LIFTING, FLIPPING, AND DRAINING FLAT OR SEMI-FLAT FOODS (LIKE PANCAKES, BURGERS, FISH) DUE TO ITS FLAT, SLOTTED HEAD. TONGS, ON THE OTHER HAND, ARE DESIGNED FOR GRIPPING, LIFTING, AND TURNING A WIDER VARIETY OF FOODS, ESPECIALLY THOSE WITH IRREGULAR SHAPES OR WHEN PRECISE GRIPPING IS NEEDED (LIKE SALADS, PASTA, CHICKEN PIECES). WHILE BOTH ARE KITCHEN TOOLS FOR HANDLING FOOD, THEIR PRIMARY MECHANISMS AND OPTIMAL USE CASES ARE DISTINCTLY DIFFERENT, MAKING THEM COMPLEMENTARY RATHER THAN DIRECT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "74",
+        "entity_name": "Spoon",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO - A SLOTTED TURNER IS PRIMARILY DESIGNED FOR LIFTING, FLIPPING, AND DRAINING FLAT FOODS (LIKE PANCAKES, BURGERS). A SPOON IS PRIMARILY USED FOR STIRRING, SCOOPING, AND SERVING LIQUIDS OR LOOSE SOLIDS. THEIR CORE FUNCTIONS ARE SIGNIFICANTLY DIFFERENT, MAKING THEM NOT DIRECT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "76",
+        "entity_name": "Wooden Rolling Pin",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS USED FOR FLIPPING, LIFTING, AND DRAINING FOOD DURING COOKING, WHILE A WOODEN ROLLING PIN IS USED FOR FLATTENING AND SHAPING DOUGH FOR BAKING. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE OR COMPETITIVE."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "77",
+        "entity_name": "Yellow Peeler",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A SLOTTED TURNER IS USED FOR FLIPPING AND SERVING FOOD DURING COOKING, WHILE A YELLOW PEELER IS USED FOR REMOVING THE SKIN FROM FRUITS AND VEGETABLES DURING FOOD PREPARATION. THEY SERVE DISTINCTLY DIFFERENT FUNCTIONS IN THE KITCHEN AND ARE NOT INTERCHANGEABLE OR DIRECT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "4bc1ba70-9ece-473b-82c0-98246a380162",
+    "step_name": "rank_and_select",
+    "timestamp": "2025-12-30T21:09:00.842028",
+    "inputs": {
+      "candidate_count": 1
+    },
+    "outputs": {
+      "winner": "Bamboo Spatula",
+      "winner_score": 3.5700000000000003
+    },
+    "reasoning": "The 'Bamboo Spatula' was selected as the winner, achieving the highest score of 3.57 due to its 3 reviews and 3.27 rating.",
+    "process": [
+      {
+        "entity_id": "48",
+        "entity_name": "Bamboo Spatula",
+        "passed": true,
+        "criteria_results": {
+          "ranking_algorithm": {
+            "score": 3.5700000000000003
+          }
+        },
+        "metrics": {
+          "score": 3.5700000000000003,
+          "rating": 3.27,
+          "review_count": 3
+        }
+      }
+    ]
+  }
+]

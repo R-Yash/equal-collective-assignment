@@ -1,0 +1,1255 @@
+[
+  {
+    "run_id": "3d7c3ad7-e2f8-4acf-96a8-c3219ea2862f",
+    "step_name": "keyword_generation",
+    "timestamp": "2025-12-30T21:03:35.499699",
+    "inputs": {
+      "product_title": "Ice Cream",
+      "category": "groceries",
+      "description_snippet": "Creamy and delicious ice cream, available in vario..."
+    },
+    "outputs": {
+      "keywords": [
+        "ice",
+        "cream",
+        "food",
+        "treat"
+      ],
+      "model": "gemini-2.5-flash"
+    },
+    "reasoning": "The step successfully extracted direct terms from the product name and added broader conceptual categories.",
+    "process": []
+  },
+  {
+    "run_id": "3d7c3ad7-e2f8-4acf-96a8-c3219ea2862f",
+    "step_name": "search_candidates",
+    "timestamp": "2025-12-30T21:03:41.453268",
+    "inputs": {
+      "keywords": [
+        "ice",
+        "cream",
+        "food",
+        "treat"
+      ]
+    },
+    "outputs": {
+      "total_found": 37,
+      "search_breakdown": [
+        "'ice': 29 results",
+        "'cream': 2 results",
+        "'food': 9 results",
+        "'treat': 1 results"
+      ]
+    },
+    "reasoning": "The step successfully searched for candidates using multiple keywords, which yielded a varying number of results, with 'ice' being the most productive and 'treat' the least, culminating in 37 unique items.",
+    "process": []
+  },
+  {
+    "run_id": "3d7c3ad7-e2f8-4acf-96a8-c3219ea2862f",
+    "step_name": "apply_filters",
+    "timestamp": "2025-12-30T21:03:45.375802",
+    "inputs": {
+      "config": {
+        "min_price": 2.745,
+        "max_price": 10.98,
+        "min_rating": 2.5
+      },
+      "reference_product_summary": {
+        "title": "Ice Cream",
+        "price": 5.49
+      },
+      "input_count": 37
+    },
+    "outputs": {
+      "passed_count": 10
+    },
+    "reasoning": "The step successfully applied filters, significantly reducing the input count primarily due to 26 items failing price validation.",
+    "process": [
+      {
+        "entity_id": "4",
+        "entity_name": "Red Lipstick",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 12.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$12.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.36,
+            "threshold": 2.5,
+            "reason": "4.36 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 12.99,
+          "rating": 4.36,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "14",
+        "entity_name": "Knoll Saarinen Executive Conference Chair",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 499.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$499.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.88,
+            "threshold": 2.5,
+            "reason": "4.88 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 499.99,
+          "rating": 4.88,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "28",
+        "entity_name": "Ice Cream",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 5.49,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$5.49 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.39,
+            "threshold": 2.5,
+            "reason": "3.39 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 5.49,
+          "rating": 3.39,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "29",
+        "entity_name": "Juice",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 3.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$3.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.94,
+            "threshold": 2.5,
+            "reason": "3.94 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 3.99,
+          "rating": 3.94,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "38",
+        "entity_name": "Rice",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 5.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$5.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.18,
+            "threshold": 2.5,
+            "reason": "3.18 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 5.99,
+          "rating": 3.18,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "54",
+        "entity_name": "Citrus Squeezer Yellow",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 8.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$8.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.63,
+            "threshold": 2.5,
+            "reason": "4.63 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 8.99,
+          "rating": 4.63,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "55",
+        "entity_name": "Egg Slicer",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 6.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$6.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.09,
+            "threshold": 2.5,
+            "reason": "3.09 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 6.99,
+          "rating": 3.09,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "58",
+        "entity_name": "Fork",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 3.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$3.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.11,
+            "threshold": 2.5,
+            "reason": "3.11 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 3.99,
+          "rating": 3.11,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "62",
+        "entity_name": "Ice Cube Tray",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 5.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$5.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.71,
+            "threshold": 2.5,
+            "reason": "4.71 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 5.99,
+          "rating": 4.71,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "64",
+        "entity_name": "Knife",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 14.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$14.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.26,
+            "threshold": 2.5,
+            "reason": "3.26 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 14.99,
+          "rating": 3.26,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "73",
+        "entity_name": "Spice Rack",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 19.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$19.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.87,
+            "threshold": 2.5,
+            "reason": "4.87 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 19.99,
+          "rating": 4.87,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "79",
+        "entity_name": "Asus Zenbook Pro Dual Screen Laptop",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 1799.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$1799.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.95,
+            "threshold": 2.5,
+            "reason": "3.95 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 1799.99,
+          "rating": 3.95,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "82",
+        "entity_name": "New DELL XPS 13 9300 Laptop",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 1499.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$1499.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.67,
+            "threshold": 2.5,
+            "reason": "2.67 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 1499.99,
+          "rating": 2.67,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "89",
+        "entity_name": "Nike Baseball Cleats",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 79.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$79.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.88,
+            "threshold": 2.5,
+            "reason": "3.88 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 79.99,
+          "rating": 3.88,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "91",
+        "entity_name": "Sports Sneakers Off White & Red",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 119.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$119.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.77,
+            "threshold": 2.5,
+            "reason": "4.77 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 119.99,
+          "rating": 4.77,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "99",
+        "entity_name": "Amazon Echo Plus",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 99.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$99.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.99,
+            "threshold": 2.5,
+            "reason": "4.99 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 99.99,
+          "rating": 4.99,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "102",
+        "entity_name": "Apple Airpower Wireless Charger",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 79.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$79.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.68,
+            "threshold": 2.5,
+            "reason": "3.68 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 79.99,
+          "rating": 3.68,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "104",
+        "entity_name": "Apple iPhone Charger",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 19.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$19.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.15,
+            "threshold": 2.5,
+            "reason": "4.15 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 19.99,
+          "rating": 4.15,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "111",
+        "entity_name": "Selfie Stick Monopod",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 12.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$12.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.88,
+            "threshold": 2.5,
+            "reason": "3.88 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 12.99,
+          "rating": 3.88,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "122",
+        "entity_name": "iPhone 6",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 299.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$299.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.41,
+            "threshold": 2.5,
+            "reason": "3.41 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 299.99,
+          "rating": 3.41,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "125",
+        "entity_name": "Oppo A57",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 249.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$249.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.94,
+            "threshold": 2.5,
+            "reason": "3.94 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 249.99,
+          "rating": 3.94,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "129",
+        "entity_name": "Realme X",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 299.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$299.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.7,
+            "threshold": 2.5,
+            "reason": "3.7 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 299.99,
+          "rating": 3.7,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "133",
+        "entity_name": "Samsung Galaxy S10",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 699.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$699.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.06,
+            "threshold": 2.5,
+            "reason": "3.06 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 699.99,
+          "rating": 3.06,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "150",
+        "entity_name": "Metal Baseball Bat",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 29.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$29.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.66,
+            "threshold": 2.5,
+            "reason": "4.66 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 29.99,
+          "rating": 4.66,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "151",
+        "entity_name": "Tennis Ball",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 6.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$6.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.06,
+            "threshold": 2.5,
+            "reason": "4.06 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 6.99,
+          "rating": 4.06,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "154",
+        "entity_name": "Black Sun Glasses",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 29.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$29.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.41,
+            "threshold": 2.5,
+            "reason": "4.41 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 29.99,
+          "rating": 4.41,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "180",
+        "entity_name": "Dress Pea",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 49.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$49.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.88,
+            "threshold": 2.5,
+            "reason": "4.88 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 4.88,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "185",
+        "entity_name": "Black & Brown Slipper",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 19.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$19.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.53,
+            "threshold": 2.5,
+            "reason": "2.53 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 19.99,
+          "rating": 2.53,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "187",
+        "entity_name": "Golden Shoes Woman",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 49.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$49.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.26,
+            "threshold": 2.5,
+            "reason": "3.26 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 3.26,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "18",
+        "entity_name": "Cat Food",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 8.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$8.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.13,
+            "threshold": 2.5,
+            "reason": "3.13 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 8.99,
+          "rating": 3.13,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "22",
+        "entity_name": "Dog Food",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 10.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$10.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.55,
+            "threshold": 2.5,
+            "reason": "4.55 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 10.99,
+          "rating": 4.55,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "27",
+        "entity_name": "Honey Jar",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 6.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$6.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.97,
+            "threshold": 2.5,
+            "reason": "3.97 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 6.99,
+          "rating": 3.97,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "53",
+        "entity_name": "Chopping Board",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 12.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$12.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.7,
+            "threshold": 2.5,
+            "reason": "3.7 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 12.99,
+          "rating": 3.7,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "60",
+        "entity_name": "Grater Black",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 10.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$10.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.21,
+            "threshold": 2.5,
+            "reason": "3.21 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 10.99,
+          "rating": 3.21,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "65",
+        "entity_name": "Lunch Box",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 12.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$12.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.93,
+            "threshold": 2.5,
+            "reason": "4.93 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 12.99,
+          "rating": 4.93,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "68",
+        "entity_name": "Pan",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 24.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$24.99 outside range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.79,
+            "threshold": 2.5,
+            "reason": "2.79 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 24.99,
+          "rating": 2.79,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "72",
+        "entity_name": "Slotted Turner",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 8.99,
+            "range": [
+              2.745,
+              10.98
+            ],
+            "reason": "$8.99 within range [2.75, 10.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.4,
+            "threshold": 2.5,
+            "reason": "3.4 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 8.99,
+          "rating": 3.4,
+          "reviews": 3
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "3d7c3ad7-e2f8-4acf-96a8-c3219ea2862f",
+    "step_name": "evaluate_relevance",
+    "timestamp": "2025-12-30T21:04:32.239159",
+    "inputs": {
+      "input_count": 10,
+      "reference_category": "groceries"
+    },
+    "outputs": {
+      "verified_count": 1,
+      "model": "gemini-2.5-pro"
+    },
+    "reasoning": "Only 1 out of 10 items was confirmed relevant for the 'groceries' category, indicating a low relevance rate.",
+    "process": [
+      {
+        "entity_id": "29",
+        "entity_name": "Juice",
+        "passed": true,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": true,
+            "response": "YES.\n\nBOTH \"ICE CREAM\" AND \"JUICE\" CAN COMPETE FOR THE CONSUMER'S DESIRE FOR A COLD, REFRESHING ITEM, ESPECIALLY ON A HOT DAY, OR AS A TREAT. WHILE ICE CREAM IS OFTEN AN INDULGENCE/DESSERT AND JUICE IS FOR HYDRATION/HEALTH, THERE'S AN OVERLAP IN FULFILLING A \"COLD REFRESHMENT\" NEED."
+          }
+        },
+        "metrics": {
+          "category": "groceries"
+        }
+      },
+      {
+        "entity_id": "38",
+        "entity_name": "Rice",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. RICE AND ICE CREAM SERVE ENTIRELY DIFFERENT CULINARY PURPOSES AND SATISFY DIFFERENT NEEDS. ICE CREAM IS A DESSERT OR TREAT, WHILE RICE IS A STAPLE GRAIN USED AS A BASE FOR MEALS OR A SIDE DISH."
+          }
+        },
+        "metrics": {
+          "category": "groceries"
+        }
+      },
+      {
+        "entity_id": "54",
+        "entity_name": "Citrus Squeezer Yellow",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\n\n**REASONING:** ICE CREAM IS A CONSUMABLE FOOD ITEM (A DESSERT OR TREAT), WHILE A CITRUS SQUEEZER IS A KITCHEN TOOL OR ACCESSORY. THEY SERVE ENTIRELY DIFFERENT PURPOSES AND FULFILL DIFFERENT NEEDS FOR THE CONSUMER. ONE IS EATEN, THE OTHER IS USED FOR FOOD PREPARATION."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "55",
+        "entity_name": "Egg Slicer",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. AN EGG SLICER IS A KITCHEN TOOL USED FOR FOOD PREPARATION, WHILE ICE CREAM IS A CONSUMABLE FOOD ITEM TYPICALLY PURCHASED AS A DESSERT OR TREAT. THEY SERVE ENTIRELY DIFFERENT NEEDS AND ARE NOT INTERCHANGEABLE ALTERNATIVES."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "58",
+        "entity_name": "Fork",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A FORK IS A UTENSIL USED FOR EATING, WHILE ICE CREAM IS A FOOD PRODUCT. THEY ARE IN ENTIRELY DIFFERENT PRODUCT CATEGORIES (KITCHEN ACCESSORIES VS. GROCERIES) AND DO NOT COMPETE WITH EACH OTHER FOR CONSUMER CHOICE OR NEED."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "62",
+        "entity_name": "Ice Cube Tray",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\n\nICE CREAM IS A CONSUMABLE FOOD PRODUCT (A DESSERT OR TREAT) DESIGNED TO BE EATEN AND SATISFY CRAVINGS FOR SOMETHING SWEET AND COLD. AN ICE CUBE TRAY IS A KITCHEN ACCESSORY USED TO MAKE ICE CUBES, WHICH ARE THEN USED TO COOL BEVERAGES. THEY SERVE COMPLETELY DIFFERENT PRIMARY PURPOSES AND ARE NOT ALTERNATIVES OR COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "151",
+        "entity_name": "Tennis Ball",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\nTHESE PRODUCTS BELONG TO ENTIRELY DIFFERENT CATEGORIES AND FULFILL COMPLETELY DIFFERENT NEEDS. ICE CREAM IS A FOOD ITEM (DESSERT/TREAT) FROM THE GROCERIES CATEGORY, WHILE A TENNIS BALL IS SPORTS EQUIPMENT FROM THE SPORTS-ACCESSORIES CATEGORY. THEY ARE NOT ALTERNATIVES OR COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "sports-accessories"
+        }
+      },
+      {
+        "entity_id": "18",
+        "entity_name": "Cat Food",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\nICE CREAM IS A DESSERT/TREAT FOR HUMAN CONSUMPTION, WHILE CAT FOOD IS A NUTRITIONAL PRODUCT SPECIFICALLY FOR FELINES. THEY SERVE COMPLETELY DIFFERENT PURPOSES AND TARGET DIFFERENT CONSUMERS, MAKING THEM NON-COMPETITIVE."
+          }
+        },
+        "metrics": {
+          "category": "groceries"
+        }
+      },
+      {
+        "entity_id": "27",
+        "entity_name": "Honey Jar",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\nHONEY JAR IS PRIMARILY A SWEETENER OR INGREDIENT, WHEREAS ICE CREAM IS A READY-TO-EAT DESSERT OR TREAT. THEY SERVE DIFFERENT PRIMARY CONSUMPTION OCCASIONS AND NEEDS."
+          }
+        },
+        "metrics": {
+          "category": "groceries"
+        }
+      },
+      {
+        "entity_id": "72",
+        "entity_name": "Slotted Turner",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. THE SLOTTED TURNER IS A KITCHEN UTENSIL USED FOR FOOD PREPARATION, WHEREAS ICE CREAM IS A FOOD PRODUCT CONSUMED AS A DESSERT OR TREAT. THEY SERVE ENTIRELY DIFFERENT PURPOSES AND ARE NOT SUBSTITUTABLE FOR EACH OTHER."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "3d7c3ad7-e2f8-4acf-96a8-c3219ea2862f",
+    "step_name": "rank_and_select",
+    "timestamp": "2025-12-30T21:04:34.621918",
+    "inputs": {
+      "candidate_count": 1
+    },
+    "outputs": {
+      "winner": "Juice",
+      "winner_score": 4.24
+    },
+    "reasoning": "Juice was selected as the winner due to its highest score (4.24), derived from 3 reviews and a 3.94 rating.",
+    "process": [
+      {
+        "entity_id": "29",
+        "entity_name": "Juice",
+        "passed": true,
+        "criteria_results": {
+          "ranking_algorithm": {
+            "score": 4.24
+          }
+        },
+        "metrics": {
+          "score": 4.24,
+          "rating": 3.94,
+          "review_count": 3
+        }
+      }
+    ]
+  }
+]

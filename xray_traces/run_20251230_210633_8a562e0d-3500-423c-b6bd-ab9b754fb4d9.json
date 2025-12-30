@@ -1,0 +1,1215 @@
+[
+  {
+    "run_id": "8a562e0d-3500-423c-b6bd-ab9b754fb4d9",
+    "step_name": "keyword_generation",
+    "timestamp": "2025-12-30T21:05:33.708060",
+    "inputs": {
+      "product_title": "Table Lamp",
+      "category": "home-decoration",
+      "description_snippet": "The Table Lamp is a functional and decorative ligh..."
+    },
+    "outputs": {
+      "keywords": [
+        "table",
+        "lamp",
+        "home",
+        "decoration"
+      ],
+      "model": "gemini-2.5-flash"
+    },
+    "reasoning": "The keyword generation step successfully extracted direct terms from the product name and inferred relevant categorical and descriptive keywords.",
+    "process": []
+  },
+  {
+    "run_id": "8a562e0d-3500-423c-b6bd-ab9b754fb4d9",
+    "step_name": "search_candidates",
+    "timestamp": "2025-12-30T21:05:42.006381",
+    "inputs": {
+      "keywords": [
+        "table",
+        "lamp",
+        "home",
+        "decoration"
+      ]
+    },
+    "outputs": {
+      "total_found": 35,
+      "search_breakdown": [
+        "'table': 30 results",
+        "'lamp': 2 results",
+        "'home': 5 results",
+        "'decoration': 1 results"
+      ]
+    },
+    "reasoning": "The search produced 35 unique candidates, but exhibited highly uneven keyword effectiveness, with 'table' contributing the vast majority of results.",
+    "process": []
+  },
+  {
+    "run_id": "8a562e0d-3500-423c-b6bd-ab9b754fb4d9",
+    "step_name": "apply_filters",
+    "timestamp": "2025-12-30T21:05:44.803125",
+    "inputs": {
+      "config": {
+        "min_price": 24.995,
+        "max_price": 99.98,
+        "min_rating": 2.5
+      },
+      "reference_product_summary": {
+        "title": "Table Lamp",
+        "price": 49.99
+      },
+      "input_count": 35
+    },
+    "outputs": {
+      "passed_count": 11
+    },
+    "reasoning": "The step substantially reduced the dataset, with 23 items failing due to price filters, leading to 11 successful outputs from 35 inputs.",
+    "process": [
+      {
+        "entity_id": "6",
+        "entity_name": "Calvin Klein CK One",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 49.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$49.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.37,
+            "threshold": 2.5,
+            "reason": "4.37 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 4.37,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "11",
+        "entity_name": "Annibale Colombo Bed",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 1899.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$1899.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.77,
+            "threshold": 2.5,
+            "reason": "4.77 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 1899.99,
+          "rating": 4.77,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "12",
+        "entity_name": "Annibale Colombo Sofa",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 2499.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$2499.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.92,
+            "threshold": 2.5,
+            "reason": "3.92 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 2499.99,
+          "rating": 3.92,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "13",
+        "entity_name": "Bedside Table African Cherry",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 299.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$299.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.87,
+            "threshold": 2.5,
+            "reason": "2.87 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 299.99,
+          "rating": 2.87,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "19",
+        "entity_name": "Chicken Meat",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 9.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$9.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.19,
+            "threshold": 2.5,
+            "reason": "3.19 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 9.99,
+          "rating": 3.19,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "20",
+        "entity_name": "Cooking Oil",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 4.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$4.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.8,
+            "threshold": 2.5,
+            "reason": "4.8 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 4.99,
+          "rating": 4.8,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "24",
+        "entity_name": "Fish Steak",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 14.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$14.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.78,
+            "threshold": 2.5,
+            "reason": "3.78 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 14.99,
+          "rating": 3.78,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "47",
+        "entity_name": "Table Lamp",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 49.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$49.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.55,
+            "threshold": 2.5,
+            "reason": "3.55 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 3.55,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "49",
+        "entity_name": "Black Aluminium Cup",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 5.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$5.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.46,
+            "threshold": 2.5,
+            "reason": "4.46 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 5.99,
+          "rating": 4.46,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "52",
+        "entity_name": "Carbon Steel Wok",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 29.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$29.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.05,
+            "threshold": 2.5,
+            "reason": "4.05 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 29.99,
+          "rating": 4.05,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "56",
+        "entity_name": "Electric Stove",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 49.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$49.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.11,
+            "threshold": 2.5,
+            "reason": "4.11 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 4.11,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "59",
+        "entity_name": "Glass",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 4.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$4.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.02,
+            "threshold": 2.5,
+            "reason": "4.02 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 4.99,
+          "rating": 4.02,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "60",
+        "entity_name": "Grater Black",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 10.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$10.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.21,
+            "threshold": 2.5,
+            "reason": "3.21 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 10.99,
+          "rating": 3.21,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "65",
+        "entity_name": "Lunch Box",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 12.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$12.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.93,
+            "threshold": 2.5,
+            "reason": "4.93 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 12.99,
+          "rating": 4.93,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "66",
+        "entity_name": "Microwave Oven",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 89.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$89.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.82,
+            "threshold": 2.5,
+            "reason": "4.82 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 89.99,
+          "rating": 4.82,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "69",
+        "entity_name": "Plate",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 3.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$3.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.65,
+            "threshold": 2.5,
+            "reason": "3.65 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 3.99,
+          "rating": 3.65,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "70",
+        "entity_name": "Red Tongs",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 6.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$6.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.42,
+            "threshold": 2.5,
+            "reason": "4.42 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 6.99,
+          "rating": 4.42,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "77",
+        "entity_name": "Yellow Peeler",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 5.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$5.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.24,
+            "threshold": 2.5,
+            "reason": "4.24 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 5.99,
+          "rating": 4.24,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "81",
+        "entity_name": "Lenovo Yoga 920",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 1099.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$1099.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.86,
+            "threshold": 2.5,
+            "reason": "2.86 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 1099.99,
+          "rating": 2.86,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "83",
+        "entity_name": "Blue & Black Check Shirt",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 29.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$29.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.64,
+            "threshold": 2.5,
+            "reason": "3.64 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 29.99,
+          "rating": 3.64,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "85",
+        "entity_name": "Man Plaid Shirt",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 34.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$34.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.46,
+            "threshold": 2.5,
+            "reason": "3.46 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 34.99,
+          "rating": 3.46,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "86",
+        "entity_name": "Man Short Sleeve Shirt",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 19.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$19.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.9,
+            "threshold": 2.5,
+            "reason": "2.9 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 19.99,
+          "rating": 2.9,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "87",
+        "entity_name": "Men Check Shirt",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 27.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$27.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 2.72,
+            "threshold": 2.5,
+            "reason": "2.72 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 27.99,
+          "rating": 2.72,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "90",
+        "entity_name": "Puma Future Rider Trainers",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 89.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$89.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.9,
+            "threshold": 2.5,
+            "reason": "4.9 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 89.99,
+          "rating": 4.9,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "105",
+        "entity_name": "Apple MagSafe Battery Pack",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 99.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$99.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.62,
+            "threshold": 2.5,
+            "reason": "3.62 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 99.99,
+          "rating": 3.62,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "107",
+        "entity_name": "Beats Flex Wireless Earphones",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 49.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$49.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.24,
+            "threshold": 2.5,
+            "reason": "4.24 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 49.99,
+          "rating": 4.24,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "109",
+        "entity_name": "Monopod",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 19.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$19.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.43,
+            "threshold": 2.5,
+            "reason": "4.43 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 19.99,
+          "rating": 4.43,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "110",
+        "entity_name": "Selfie Lamp with iPhone",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 14.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$14.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.55,
+            "threshold": 2.5,
+            "reason": "3.55 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 14.99,
+          "rating": 3.55,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "113",
+        "entity_name": "Generic Motorcycle",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 3999.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$3999.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.91,
+            "threshold": 2.5,
+            "reason": "4.91 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 3999.99,
+          "rating": 4.91,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "117",
+        "entity_name": "Sportbike Motorcycle",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 7499.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$7499.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.94,
+            "threshold": 2.5,
+            "reason": "3.94 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 7499.99,
+          "rating": 3.94,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "5",
+        "entity_name": "Red Nail Polish",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 8.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$8.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.32,
+            "threshold": 2.5,
+            "reason": "4.32 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 8.99,
+          "rating": 4.32,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "43",
+        "entity_name": "Decoration Swing",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 59.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$59.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 3.16,
+            "threshold": 2.5,
+            "reason": "3.16 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 59.99,
+          "rating": 3.16,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "45",
+        "entity_name": "House Showpiece Plant",
+        "passed": true,
+        "criteria_results": {
+          "price_range": {
+            "passed": true,
+            "value": 39.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$39.99 within range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.67,
+            "threshold": 2.5,
+            "reason": "4.67 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 39.99,
+          "rating": 4.67,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "99",
+        "entity_name": "Amazon Echo Plus",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 99.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$99.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.99,
+            "threshold": 2.5,
+            "reason": "4.99 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 99.99,
+          "rating": 4.99,
+          "reviews": 3
+        }
+      },
+      {
+        "entity_id": "103",
+        "entity_name": "Apple HomePod Mini Cosmic Grey",
+        "passed": false,
+        "criteria_results": {
+          "price_range": {
+            "passed": false,
+            "value": 99.99,
+            "range": [
+              24.995,
+              99.98
+            ],
+            "reason": "$99.99 outside range [25.00, 99.98]"
+          },
+          "min_rating": {
+            "passed": true,
+            "value": 4.62,
+            "threshold": 2.5,
+            "reason": "4.62 stars >= 2.5 minimum"
+          }
+        },
+        "metrics": {
+          "price": 99.99,
+          "rating": 4.62,
+          "reviews": 3
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "8a562e0d-3500-423c-b6bd-ab9b754fb4d9",
+    "step_name": "evaluate_relevance",
+    "timestamp": "2025-12-30T21:06:31.595140",
+    "inputs": {
+      "input_count": 11,
+      "reference_category": "home-decoration"
+    },
+    "outputs": {
+      "verified_count": 1,
+      "model": "gemini-2.5-pro"
+    },
+    "reasoning": "Only 1 out of 11 evaluated items was confirmed relevant to the \"home-decoration\" category.",
+    "process": [
+      {
+        "entity_id": "6",
+        "entity_name": "Calvin Klein CK One",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO.\nA TABLE LAMP IS A HOME DECORATION ITEM THAT PROVIDES LIGHT, WHILE CALVIN KLEIN CK ONE IS A PERSONAL FRAGRANCE. THEY BELONG TO ENTIRELY DIFFERENT PRODUCT CATEGORIES AND SERVE COMPLETELY DIFFERENT PURPOSES."
+          }
+        },
+        "metrics": {
+          "category": "fragrances"
+        }
+      },
+      {
+        "entity_id": "52",
+        "entity_name": "Carbon Steel Wok",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A TABLE LAMP IS A HOME DECORATION ITEM USED FOR LIGHTING AND AMBIANCE, WHILE A CARBON STEEL WOK IS A KITCHEN ACCESSORY USED FOR COOKING. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS AND ARE NOT INTERCHANGEABLE OR COMPETITIVE PRODUCTS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "56",
+        "entity_name": "Electric Stove",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. AN ELECTRIC STOVE PROVIDES A PORTABLE COOKING SOLUTION FOR KITCHEN NEEDS, WHILE A TABLE LAMP PROVIDES ILLUMINATION AND SERVES AS HOME DECORATION. THEY FULFILL ENTIRELY DIFFERENT FUNCTIONS AND BELONG TO DIFFERENT PRODUCT CATEGORIES, THUS THEY ARE NOT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "66",
+        "entity_name": "Microwave Oven",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A TABLE LAMP PROVIDES ILLUMINATION AND SERVES AS HOME DECOR, WHILE A MICROWAVE OVEN IS A KITCHEN APPLIANCE USED FOR COOKING, REHEATING, AND DEFROSTING FOOD. THEY SERVE COMPLETELY DIFFERENT FUNCTIONS AND BELONG TO DIFFERENT PRODUCT CATEGORIES, ADDRESSING DISTINCT CONSUMER NEEDS."
+          }
+        },
+        "metrics": {
+          "category": "kitchen-accessories"
+        }
+      },
+      {
+        "entity_id": "83",
+        "entity_name": "Blue & Black Check Shirt",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A TABLE LAMP (HOME-DECORATION) AND A BLUE & BLACK CHECK SHIRT (MENS-SHIRTS) BELONG TO COMPLETELY DIFFERENT PRODUCT CATEGORIES AND SERVE ENTIRELY DISTINCT CONSUMER NEEDS. THEY ARE NOT ALTERNATIVES OR COMPETITORS IN ANY MARKET SEGMENT."
+          }
+        },
+        "metrics": {
+          "category": "mens-shirts"
+        }
+      },
+      {
+        "entity_id": "85",
+        "entity_name": "Man Plaid Shirt",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A MAN PLAID SHIRT IS A CLOTHING ITEM FOR PERSONAL WEAR, WHILE A TABLE LAMP IS A HOME DECOR AND LIGHTING ITEM. THEY BELONG TO COMPLETELY DIFFERENT PRODUCT CATEGORIES AND SERVE DISTINCT CONSUMER NEEDS, THEREFORE THEY ARE NOT COMPETITORS."
+          }
+        },
+        "metrics": {
+          "category": "mens-shirts"
+        }
+      },
+      {
+        "entity_id": "87",
+        "entity_name": "Men Check Shirt",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO, THIS CANDIDATE IS NOT A VALID ALTERNATIVE/COMPETITOR.\n\n**REASONING:** A \"TABLE LAMP\" (HOME-DECORATION) AND A \"MEN CHECK SHIRT\" (MENS-SHIRTS) BELONG TO ENTIRELY DIFFERENT PRODUCT CATEGORIES AND SERVE COMPLETELY DIFFERENT PURPOSES. A LAMP PROVIDES LIGHT AND DECORATES A HOME, WHILE A SHIRT IS AN ITEM OF CLOTHING WORN BY A PERSON. THEY DO NOT COMPETE FOR THE SAME CUSTOMER NEED, BUDGET ALLOCATION, OR PURCHASING DECISION."
+          }
+        },
+        "metrics": {
+          "category": "mens-shirts"
+        }
+      },
+      {
+        "entity_id": "90",
+        "entity_name": "Puma Future Rider Trainers",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A TABLE LAMP PROVIDES ILLUMINATION AND DECORATION FOR A HOME, WHILE TRAINERS ARE FOOTWEAR FOR PERSONAL USE. THEY BELONG TO COMPLETELY DIFFERENT PRODUCT CATEGORIES AND SERVE ENTIRELY DISTINCT PURPOSES, THEREFORE THEY ARE NOT COMPETITOR PRODUCTS."
+          }
+        },
+        "metrics": {
+          "category": "mens-shoes"
+        }
+      },
+      {
+        "entity_id": "107",
+        "entity_name": "Beats Flex Wireless Earphones",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A TABLE LAMP PROVIDES ILLUMINATION AND IS A HOME DECORATION ITEM, WHILE WIRELESS EARPHONES ARE A MOBILE ACCESSORY USED FOR LISTENING TO AUDIO. THEY SERVE ENTIRELY DIFFERENT PURPOSES AND ARE NOT SUBSTITUTABLE OR COMPETITIVE PRODUCTS."
+          }
+        },
+        "metrics": {
+          "category": "mobile-accessories"
+        }
+      },
+      {
+        "entity_id": "43",
+        "entity_name": "Decoration Swing",
+        "passed": false,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": false,
+            "response": "NO. A TABLE LAMP PRIMARILY SERVES THE FUNCTIONAL PURPOSE OF PROVIDING LIGHT, WHILE A DECORATION SWING IS PURELY DECORATIVE. THEY DO NOT FULFILL THE SAME PRIMARY NEED FOR THE CUSTOMER."
+          }
+        },
+        "metrics": {
+          "category": "home-decoration"
+        }
+      },
+      {
+        "entity_id": "45",
+        "entity_name": "House Showpiece Plant",
+        "passed": true,
+        "criteria_results": {
+          "llm_judgment": {
+            "passed": true,
+            "response": "YES.\n\nBOTH PRODUCTS BELONG TO THE BROAD \"HOME-DECORATION\" CATEGORY AND COMPETE FOR THE SAME DECORATIVE SPACE (E.G., A SIDE TABLE, SHELF, OR DESK) AND A CUSTOMER'S DECORATIVE BUDGET, EVEN THOUGH THEIR PRIMARY FUNCTIONS (ILLUMINATION VS. AESTHETIC GREENERY) DIFFER. A CUSTOMER LOOKING TO ENHANCE THE AESTHETIC APPEAL OF A ROOM MIGHT CONSIDER EITHER OPTION."
+          }
+        },
+        "metrics": {
+          "category": "home-decoration"
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "8a562e0d-3500-423c-b6bd-ab9b754fb4d9",
+    "step_name": "rank_and_select",
+    "timestamp": "2025-12-30T21:06:33.910414",
+    "inputs": {
+      "candidate_count": 1
+    },
+    "outputs": {
+      "winner": "House Showpiece Plant",
+      "winner_score": 4.97
+    },
+    "reasoning": "The 'House Showpiece Plant' was selected because it achieved the highest score (4.97), driven by its 4.67 rating across 3 reviews.",
+    "process": [
+      {
+        "entity_id": "45",
+        "entity_name": "House Showpiece Plant",
+        "passed": true,
+        "criteria_results": {
+          "ranking_algorithm": {
+            "score": 4.97
+          }
+        },
+        "metrics": {
+          "score": 4.97,
+          "rating": 4.67,
+          "review_count": 3
+        }
+      }
+    ]
+  }
+]
