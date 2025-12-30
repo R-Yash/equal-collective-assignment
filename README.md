@@ -13,7 +13,7 @@ X-Ray is a lightweight execution tracing system that captures:
 
 The system includes a Streamlit dashboard for visualizing traces, querying results, and debugging pipeline executions.
 
-## 📋 Setup Instructions
+## Setup Instructions
 
 ### Prerequisites
 
