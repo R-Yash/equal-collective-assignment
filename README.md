@@ -4,7 +4,7 @@
 
 A comprehensive system for tracing and visualizing multi-step pipeline executions. This project provides both execution tracing capabilities and an interactive dashboard for debugging and understanding pipeline behavior. 
 
-## 🎯 Overview
+## Overview
 
 X-Ray is a lightweight execution tracing system that captures:
 - **Step-level information**: Inputs, outputs, and reasoning for each pipeline step
@@ -142,14 +142,14 @@ The system uses Pydantic models for type safety:
 2. Steps are stored in-memory until the run completes. Long-running pipelines with thousands of items may cause issues.
 3. Traces are currently saved localally 
 
-## 🚀 Future Improvements
+## Future Improvements
 
 1. Implement a scalable backend and a database.
 2. Use contextvars to store the trace ID and state locally for each request context.
 3. Move towards the use of dectorators to implment context manager, casuing less boilerplate code.
 4. Imporve dashboard. Move from a simple streamlit interface to a more robust React frontend.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 XRAY/
@@ -162,7 +162,7 @@ XRAY/
 └── README.md           # This file
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -172,7 +172,7 @@ XRAY/
 
 Traces are stored in the `xray_traces/` directory by default. You can customize this by modifying the `storage_dir` parameter when initializing `XRayRecorder`.
 
-## 📝 Example Trace Structure
+## Example Trace Structure
 
 ```json
 [
